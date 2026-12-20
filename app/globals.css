@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #111111;
+  --ink-soft: #1b1b1a;
+  --paper: #f5f5f2;
+  --pure: #ffffff;
+  --graphite: #676762;
+  --line: #d9d9d4;
+  --lime: #c8f169;
+  --lime-strong: #d6f78b;
+  --stage-warm: #edece4;
+  --stage-dark: #161616;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --header-height: 72px;
+  --page-max: 1320px;
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(4.5rem, 10vw, 8.5rem);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-pure: var(--pure);
+  --color-graphite: var(--graphite);
+  --color-line: var(--line);
+  --color-lime: var(--lime);
+  --color-lime-strong: var(--lime-strong);
+  --color-stage-warm: var(--stage-warm);
+  --color-stage-dark: var(--stage-dark);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  background-color: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--lime);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+#main:focus,
+#main:focus-visible {
+  outline: none;
+}
+
+.tone-dark :focus-visible {
+  outline-color: var(--lime);
+}
+
+/* Reveal: content stays visible unless JS arms an off-screen element. */
+.reveal.is-armed {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.65s var(--ease-out),
+    transform 0.65s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-armed.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Patterns and surface helpers */
+.bg-dot-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--ink) 24%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+.bg-dot-grid-light {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--pure) 22%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+.bg-line-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--ink) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--ink) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+}
+
+.bg-line-grid-light {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--pure) 7%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--pure) 7%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+}
+
+/* Hero graphic motion */
+@keyframes hero-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes hero-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes hero-pulse-ring {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.6);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+.hero-orbit {
+  transform-origin: 140px 190px;
+  animation: hero-orbit 44s linear infinite;
+}
+
+.hero-breathe {
+  transform-origin: 140px 190px;
+  animation: hero-breathe 5.5s var(--ease-in-out) infinite;
+}
+
+.hero-flow {
+  animation: hero-flow 3.4s linear infinite;
+}
+
+.hero-pulse-ring {
+  transform-origin: 252px 301px;
+  animation: hero-pulse-ring 2.8s var(--ease-out) infinite;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.soft-pulse {
+  animation: soft-pulse 4.5s var(--ease-in-out) infinite;
+}
+
+@keyframes drift-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(2deg);
+  }
+}
+
+.drift-slow {
+  animation: drift-slow 8s var(--ease-in-out) infinite;
+}
+
+@keyframes signal-scan {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.signal-scan {
+  animation: signal-scan 4.5s var(--ease-in-out) infinite;
+}
+
+/* Mobile menu entrance */
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.menu-enter {
+  animation: menu-enter 0.28s var(--ease-out) both;
+}
+
+@keyframes menu-item-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.menu-item-enter {
+  animation: menu-item-enter 0.45s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced-motion override must win the cascade */
+    animation-duration: 0.001ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced-motion override must win the cascade */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced-motion override must win the cascade */
+    transition-duration: 0.001ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced-motion override must win the cascade */
+    scroll-behavior: auto !important;
+  }
+
+  .reveal.is-armed {
+    opacity: 1;
+    transform: none;
+  }
+}
